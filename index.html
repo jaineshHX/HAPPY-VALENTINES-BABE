@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Happy Valentine’s Day My Love</title>
+
+<style>
+*{
+  margin:0;padding:0;box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+  -webkit-tap-highlight-color:transparent;
+}
+
+body{
+  height:100vh;width:100vw;overflow:hidden;
+  background:url('paper-bg.jpg') center/cover fixed no-repeat;
+}
+
+/* INTRO */
+.intro{
+  position:fixed;inset:0;
+  display:flex;flex-direction:column;
+  justify-content:center;align-items:center;
+  z-index:5;
+  animation:fadeOut 1.5s ease forwards;
+  animation-delay:4s;
+}
+.lights{
+  position:absolute;top:15px;width:100%;height:45px;
+  opacity:.4;
+  background:repeating-linear-gradient(
+    to right,#ffd1dc 0 18px,transparent 18px 36px
+  );
+}
+.swing-photo{
+  width:90px;height:110px;border-radius:6px;
+  position:absolute;top:90px;
+  animation:swing 3.5s ease-in-out infinite alternate;
+}
+.left{left:20px;}
+.right{right:20px;animation-delay:1.2s;}
+
+h1{color:#d94b6a;font-size:1.9rem;text-align:center;padding:0 20px;}
+
+@keyframes swing{from{transform:rotate(-3deg);}to{transform:rotate(3deg);}}
+@keyframes fadeOut{to{opacity:0;pointer-events:none;}}
+
+/* MAIN */
+.main{
+  position:fixed;inset:0;
+  display:flex;flex-direction:column;
+  justify-content:center;align-items:center;
+  opacity:0;
+  animation:fadeIn 2s ease forwards;
+  animation-delay:4.5s;
+}
+@keyframes fadeIn{to{opacity:1;}}
+
+.letters{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:16px;
+  width:90%;
+  margin-top:25px;
+}
+.letter{
+  height:65px;
+  background:#ff6f91;
+  border-radius:14px;
+  color:#fff;
+  font-weight:600;
+  font-size:.95rem;
+  display:flex;align-items:center;justify-content:center;
+  text-align:center;padding:0 10px;
+  position:relative;overflow:hidden;
+  cursor:pointer;
+  transition:.15s;
+}
+.letter:hover{transform:scale(1.06) rotate(.5deg);}
+.letter:active{transform:scale(.95);}
+
+/* HEART */
+.heart-box{
+  width:100px;height:100px;
+  background:#ff4d6d;
+  margin-top:28px;
+  clip-path:path("M50 90 C15 65 0 45 0 25 C0 10 10 0 25 0 C38 0 50 14 50 14 C50 14 62 0 75 0 C90 0 100 10 100 25 C100 45 85 65 50 90 Z");
+  position:relative;
+  transition:.2s;
+}
+.heart-box.locked{filter:grayscale(.3);cursor:not-allowed;}
+.heart-box.open{animation:pulse 1s infinite alternate;}
+
+@keyframes pulse{
+  from{transform:scale(1);}
+  to{transform:scale(1.2) rotate(-5deg);}
+}
+
+/* CHAINS */
+.chain:before,.chain:after{
+  content:'';
+  position:absolute;
+  width:120%;height:6px;
+  background:repeating-linear-gradient(90deg,#888 0 6px,#555 6px 12px);
+  top:50%;left:-10%;
+}
+.chain:before{transform:rotate(25deg);}
+.chain:after{transform:rotate(-25deg);}
+.chain.break:before{animation:breakL .8s forwards;}
+.chain.break:after{animation:breakR .8s forwards;}
+@keyframes breakL{to{transform:translateX(-160px) rotate(25deg);opacity:0;}}
+@keyframes breakR{to{transform:translateX(160px) rotate(-25deg);opacity:0;}}
+
+/* POPUP PAPER */
+.popup{
+  position:fixed;inset:0;
+  background:rgba(0,0,0,.4);
+  display:none;
+  justify-content:center;align-items:center;
+  z-index:10;
+}
+.popup.show{display:flex;}
+
+.popup-content{
+  background:#fef5e7;
+  border:2px solid #d9c7a0;
+  border-radius:14px;
+  padding:30px;
+  max-width:420px;
+  font-family:'Courier New',monospace;
+  color:#4b3b2f;
+  line-height:1.6;
+  transform-origin:top center;
+  transform:scaleY(0);
+  animation:paperOpen .6s forwards;
+  box-shadow:0 12px 30px rgba(0,0,0,.25);
+}
+@keyframes paperOpen{to{transform:scaleY(1);}}
+
+#popupText{
+  white-space:pre-wrap;
+  border-right:2px solid #d94b6a;
+  animation:blink .8s infinite;
+}
+@keyframes blink{50%{border-color:transparent;}}
+
+.close{
+  margin-top:18px;
+  background:#ff6f91;color:#fff;
+  padding:10px 22px;
+  border-radius:24px;
+  cursor:pointer;
+  text-align:center;
+}
+
+/* SPARKLES */
+.spark{
+  position:absolute;width:6px;height:6px;
+  background:#fff;border-radius:50%;
+  animation:spark .6s forwards;
+}
+@keyframes spark{
+  from{opacity:1;}
+  to{opacity:0;transform:translate(var(--x),var(--y));}
+}
+</style>
+</head>
+
+<body>
+
+<audio id="bgMusic" src="bg-music.mp3" loop></audio>
+<audio id="typeSound" src="type-sound.mp3"></audio>
+
+<div class="intro">
+  <div class="lights"></div>
+  <img src="photo1.jpg" class="swing-photo left">
+  <img src="photo2.jpg" class="swing-photo right">
+  <h1>HAPPY VALENTINE’S DAY BABY 💖</h1>
+</div>
+
+<div class="main">
+  <h2 style="color:#d94b6a">Your Letters 💌</h2>
+
+  <div class="letters">
+    <div class="letter" onclick="openLetter(1)">💌 My Valentine</div>
+    <div class="letter" onclick="openLetter(2)">💗 Madly Yours</div>
+    <div class="letter" onclick="openLetter(3)">🤍 My Promise</div>
+    <div class="letter" onclick="openLetter(4)">🕊️ My Apology</div>
+    <div class="letter" onclick="openLetter(5)">😌 You Drive Me Crazy</div>
+    <div class="letter" onclick="openLetter(6)">🥹 My Safe Place</div>
+    <div class="letter" onclick="openLetter(7)">🌱 Growing Together</div>
+  </div>
+
+  <div class="heart-box locked" id="heart" onclick="openHeart()">
+    <div class="chain" id="chain"></div>
+  </div>
+</div>
+
+<div class="popup" id="popup">
+  <div class="popup-content">
+    <div id="popupText"></div>
+    <div class="close" onclick="closePopup()">Close</div>
+  </div>
+</div>
+
+<script>
+const opened=new Set();let last=null;
+
+const letters={
+1:`My love,
+Happy Valentine’s Day. I don’t think one day is enough to celebrate someone like you, but if I had to choose one, it would still be today—because today reminds me that love exists, and you are proof of that. You make my life softer, brighter, and more meaningful just by being in it. I’m so grateful that my heart chose you.`,
+2:`I don’t even know when it happened… but my heart got addicted to you. Loving you doesn’t feel like a choice anymore, it feels like something my soul naturally does.`,
+3:`I’m not going anywhere. I promise to focus on my future, not just for myself—but because my biggest dream is building a life with you.`,
+4:`I’m truly sorry for my past mistakes. I’ve grown, I’ve learned, and I choose you with certainty. Your trust means everything to me.`,
+5:`Okay but how are you this unfairly pretty? Your smile should honestly come with a warning. You run my whole chest.`,
+6:`Sometimes I think about you and my chest feels full. You’re my comfort, my calm, my safe place.`,
+7:`I want to see you achieve everything you dream of. I’ll always be here—supporting you, cheering for you.`,
+secret:`My love,
+You are my Valentine, my best friend, my safe place, and my future. I choose you now and always.`
+};
+
+function typeWriter(text){
+  popupText.innerText='';
+  let i=0;
+  const sound=document.getElementById('typeSound');
+  function t(){
+    if(i<text.length){
+      popupText.innerText+=text[i++];
+      sound.currentTime=0;sound.play();
+      setTimeout(t,40);
+    }
+  } t();
+}
+
+function openLetter(id){
+  popup.classList.add('show');
+  typeWriter(letters[id]);
+  opened.add(id);last=id;
+}
+
+function closePopup(){
+  popup.classList.remove('show');
+  if(opened.size===7 && last===7){
+    chain.classList.add('break');
+    setTimeout(()=>heart.classList.remove('locked'),800);
+  }
+}
+
+function openHeart(){
+  if(!heart.classList.contains('locked')){
+    popup.classList.add('show');
+    typeWriter(letters.secret);
+  }
+}
+
+window.onload=()=>{
+  const m=bgMusic;
+  setTimeout(()=>{m.volume=.4;m.play();},4500);
+};
+</script>
+
+</body>
+</html>
