@@ -12,13 +12,12 @@
   -webkit-tap-highlight-color:transparent;
 }
 
-body {
-  margin: 0;
-  font-family: 'Courier New', monospace;
-  background: #f7efe5; /* warm vintage paper color */
-
-}
-
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: rgba(255,255,255,0.75);
+  z-index: -1;
 }
 
 /* INTRO */
